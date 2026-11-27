@@ -1,0 +1,317 @@
+:root {
+  --bg-color: #f5f3ff;
+  --card-bg: #ffffff;
+  --item-bg: #faf8ff;
+  --item-completed-bg: #f3f0ff;
+  --primary: #8b5cf6;
+  --primary-hover: #7c3aed;
+  --filter-active-bg: #ede9fe;
+  --hover-bg: #f3f4f6;
+  --text-main: #1f2937;
+  --text-muted: #6b7280;
+  --border: #e5e7eb;
+  --danger: #ef4444;
+  --danger-hover: #dc2626;
+  --danger-bg: #fee2e2;
+  --success: #8b5cf6;
+}
+
+/* Темна тема */
+body.dark-theme {
+  --bg-color: #13111c;
+  --card-bg: #1e1b2e;
+  --item-bg: #26223a;
+  --item-completed-bg: #1a1728;
+  --primary: #a78bfa;
+  --primary-hover: #8b5cf6;
+  --filter-active-bg: #2e2849;
+  --hover-bg: #2a2640;
+  --text-main: #f3f4f6;
+  --text-muted: #9ca3af;
+  --border: #332e4d;
+  --danger: #f87171;
+  --danger-hover: #ef4444;
+  --danger-bg: rgba(239, 68, 68, 0.15);
+  --success: #a78bfa;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem;
+  min-height: 100vh;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+.todo-app {
+  width: 100%;
+  max-width: 540px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  padding: 1.75rem;
+  height: fit-content;
+  transition: background-color 0.25s;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.app-header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.btn-theme {
+  background: var(--item-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.15rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.btn-theme:hover {
+  border-color: var(--primary);
+}
+
+/* Форма */
+.todo-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+#todo-input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  background-color: var(--item-bg);
+  color: var(--text-main);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, background-color 0.25s;
+}
+
+#todo-input:focus {
+  border-color: var(--primary);
+}
+
+.btn-add {
+  padding: 0.75rem 1.25rem;
+  background-color: var(--primary);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-add:hover {
+  background-color: var(--primary-hover);
+}
+
+/* Фільтри та статистика */
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1rem;
+}
+
+.filters {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.filter-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover {
+  background: var(--hover-bg);
+  color: var(--text-main);
+}
+
+.filter-btn.active {
+  background: var(--filter-active-bg);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.stats {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Список книг */
+.todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem;
+  background: var(--item-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: all 0.2s;
+  gap: 0.75rem;
+}
+
+.todo-item:hover {
+  border-color: var(--primary);
+}
+
+.todo-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.todo-checkbox {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--success);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.todo-text {
+  font-size: 1rem;
+  word-break: break-word;
+  cursor: pointer;
+  flex: 1;
+}
+
+/* Візуальне виділення прочитаної книги */
+.todo-item.completed {
+  background: var(--item-completed-bg);
+  opacity: 0.7;
+}
+
+.todo-item.completed .todo-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.edit-input {
+  flex: 1;
+  padding: 0.35rem 0.5rem;
+  font-size: 1rem;
+  background-color: var(--card-bg);
+  color: var(--text-main);
+  border: 1px solid var(--primary);
+  border-radius: 4px;
+  outline: none;
+}
+
+.btn-delete {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.btn-delete:hover {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.empty-message {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 2rem 0;
+  font-size: 0.95rem;
+}
+
+/* Нижня панель */
+.app-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+
+.hint {
+  color: var(--text-muted);
+}
+
+.btn-clear {
+  background: transparent;
+  border: none;
+  color: var(--danger);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.btn-clear:hover {
+  text-decoration: underline;
+  color: var(--danger-hover);
+}
+
+/* Адаптивність */
+@media (max-width: 480px) {
+  .todo-app {
+    padding: 1.25rem;
+  }
+
+  .todo-form {
+    flex-direction: column;
+  }
+
+  .app-footer {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+}
