@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Читаємо книги</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="todo-app">
+    <header class="app-header">
+      <h1>Читаємо книги</h1>
+      <button type="button" id="theme-toggle" class="btn-theme" title="Змінити тему" aria-label="Змінити тему"></button>
+    </header>
+
+    <!-- Форма додавання нової книги -->
+    <form id="todo-form" class="todo-form">
+      <input 
+        type="text" 
+        id="todo-input" 
+        autocomplete="off"
+        aria-label="Назва книги"
+      >
+      <button type="submit" class="btn-add">Додати</button>
+    </form>
+
+    <!-- Панель фільтрів та лічильників -->
+    <div class="controls">
+      <div class="filters" role="group" aria-label="Фільтр книг">
+        <button type="button" class="filter-btn active" data-filter="all">Все</button>
+        <button type="button" class="filter-btn" data-filter="active">Читаю</button>
+        <button type="button" class="filter-btn" data-filter="completed">Прочитане</button>
+      </div>
+      <div class="stats" id="todo-stats">
+        Усього: 0 | Читаю: 0
+      </div>
+    </div>
+
+    <!-- Список книг -->
+    <ul id="todo-list" class="todo-list"></ul>
+<footer class="app-footer">
+      <button type="button" id="clear-completed" class="btn-clear">Очистити прочитане</button>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
